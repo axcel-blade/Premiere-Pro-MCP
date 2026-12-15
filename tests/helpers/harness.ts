@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { vi } from "vitest";
 import { loadConfig, type Config } from "../../src/config/index.js";
 import { PLUGIN_DIR } from "../../src/premiere/install.js";
 import { createServer } from "../../src/server.js";
@@ -50,6 +51,8 @@ export async function start(env: NodeJS.ProcessEnv = {}): Promise<Harness> {
 
   const { startBridge } = loadPlugin(home, "./bridge.js") as { startBridge: (ui: object) => () => void };
   const stop = startBridge({ onState: () => {}, onCommand: () => {} });
+  // A slow computer can take longer to start the plugin than the server waits for it.
+  await vi.waitFor(() => JSON.parse(readFileSync(join(home, ".premiere-pro-mcp", "bridge", "status.json"), "utf8")), { timeout: 5000, interval: 20 });
 
   const config: Config = { ...loadConfig(env), bridgeDir: join(home, ".premiere-pro-mcp", "bridge"), timeoutMs: 10_000 };
   const client = new Client({ name: "test", version: "1" });
