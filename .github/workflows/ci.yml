@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & test (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Reject npm/Yarn lockfiles
+        shell: bash
+        run: |
+          for f in package-lock.json yarn.lock; do
+            if [ -e "$f" ]; then echo "$f found: this project uses pnpm only" >&2; exit 1; fi
+          done
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm test
+
+      - name: Check generated docs are up to date
+        if: matrix.node == 22
+        shell: bash
+        run: |
+          pnpm docs:tools
+          git diff --exit-code -- docs/TOOLS.md || { echo "Run 'pnpm docs:tools' and commit the result" >&2; exit 1; }
+
+      - name: PowerShell script syntax
+        if: matrix.node == 22
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem scripts, installers/windows -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors) { $bad++; $errors | ForEach-Object { Write-Host "$($_.Extent.File):$($_.Extent.StartLineNumber) $($_.Message)" } }
+          }
+          if ($bad) { exit 1 }
+
+      - name: Shell script syntax
+        if: matrix.node == 22
+        shell: bash
+        run: for f in scripts/*.sh installers/macos/*.sh; do bash -n "$f"; done

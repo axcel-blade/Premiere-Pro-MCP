@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "premiere-pro": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\Premiere-Pro-MCP\\dist\\index.js"
+      ]
+    }
+  }
+}
