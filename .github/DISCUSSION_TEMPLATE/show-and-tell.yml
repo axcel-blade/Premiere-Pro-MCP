@@ -1,0 +1,31 @@
+title: "[Show] "
+labels: ["show-and-tell"]
+body:
+  - type: textarea
+    id: built
+    attributes:
+      label: What I built
+      description: An edit, a title sequence, a workflow... made with Premiere Pro MCP.
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt or brief
+      description: What you asked the AI (Claude, Cursor, ...) to do.
+  - type: textarea
+    id: images
+    attributes:
+      label: Screenshots / exports
+      description: Drag in exports or screenshots of the timeline.
+  - type: textarea
+    id: tips
+    attributes:
+      label: Tips for others
+      description: Tools, wording or settings that worked well.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Premiere Pro MCP, Premiere Pro and AI client versions.
+      placeholder: "Premiere Pro MCP 0.1.0, Premiere Pro 27.0.1, Claude Desktop"
