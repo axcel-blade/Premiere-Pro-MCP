@@ -16,7 +16,7 @@ To add the server to a client, see [CLIENTS.md](CLIENTS.md).
 
 | Windows | macOS | Environment variable | Effect |
 |---|---|---|---|
-| `-Version 0.1.0` | `--version 0.1.0` | `PREMIERE_PRO_MCP_VERSION` | Install that version |
+| `-Version 1.0.0` | `--version 1.0.0` | `PREMIERE_PRO_MCP_VERSION` | Install that version |
 | `-InstallDir D:\Tools` | `--dir ~/tools` | `PREMIERE_PRO_MCP_DIR` | Install folder |
 | `-Archive file.zip` | `--archive file.zip` | | Install from a local release ZIP |
 | `-NoClients` | `--no-clients` | `PREMIERE_PRO_MCP_CONFIGURE_CLIENTS=0` | Leave MCP client configs alone |

@@ -38,7 +38,7 @@ macOS (Terminal):
 curl -fsSL https://axcel-blade.github.io/Premiere-Pro-MCP/install.sh | bash
 ```
 
-These work once the first release is published. Until then, install [from source](docs/INSTALLATION.md#from-source).
+You can also install [from source](docs/INSTALLATION.md#from-source).
 
 The installer adds the plugin and registers the server with the AI clients it finds. Then:
 

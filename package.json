@@ -1,6 +1,6 @@
 {
   "name": "premiere-pro-mcp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "MCP server for Adobe Premiere Pro: import media, edit sequences, add effects and transitions, look at frames, and export through a UXP plugin.",
   "type": "module",
   "main": "dist/index.js",

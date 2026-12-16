@@ -12,12 +12,12 @@
   irm https://axcel-blade.github.io/Premiere-Pro-MCP/install.ps1 | iex
 
   Options when piped (environment variables):
-    PREMIERE_PRO_MCP_VERSION=0.1.0        install a specific version (default: latest release)
+    PREMIERE_PRO_MCP_VERSION=1.0.0        install a specific version (default: latest release)
     PREMIERE_PRO_MCP_DIR=D:\Tools\PremiereProMCP   install folder
     PREMIERE_PRO_MCP_CONFIGURE_CLIENTS=0   do not touch any MCP client config (prints the snippet)
     PREMIERE_PRO_MCP_INSTALL_PLUGIN=0   do not install the Premiere Pro plugin
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File install.ps1 -Version 0.1.0 -NoClients
+  powershell -ExecutionPolicy Bypass -File install.ps1 -Version 1.0.0 -NoClients
 #>
 [CmdletBinding()]
 param(
