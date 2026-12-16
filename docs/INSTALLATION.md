@@ -12,7 +12,7 @@
 
 ## One-line installer
 
-This needs a published release. Read a script before you run it.
+Read a script before you run it.
 
 Windows (PowerShell):
 
@@ -60,7 +60,7 @@ is no `%APPDATA%\Adobe\UXP\PluginsInfo\v1\premierepro.json`). Adobe does not doc
 Run this in the project folder, again after each update, and restart Premiere Pro:
 
 ```powershell
-robocopy premiere-scripts\plugin "$env:APPDATA\Adobe\UXP\Plugins\External\com.axcelblade.premiere-pro-mcp_0.1.0" /MIR /XF *.ts
+robocopy premiere-scripts\plugin "$env:APPDATA\Adobe\UXP\Plugins\External\com.axcelblade.premiere-pro-mcp_1.0.0" /MIR /XF *.ts
 ```
 
 The folder name is the plugin's id and version from `premiere-scripts/plugin/manifest.json`. Delete the folder to remove the plugin.

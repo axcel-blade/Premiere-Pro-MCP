@@ -28,4 +28,4 @@ body:
     attributes:
       label: Versions
       description: Premiere Pro MCP, Premiere Pro and AI client versions.
-      placeholder: "Premiere Pro MCP 0.1.0, Premiere Pro 27.0.1, Claude Desktop"
+      placeholder: "Premiere Pro MCP 1.0.0, Premiere Pro 27.0.1, Claude Desktop"

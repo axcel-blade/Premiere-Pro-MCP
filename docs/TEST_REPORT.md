@@ -56,7 +56,7 @@ Each was fixed, tested again in Premiere Pro, and has an automated test, except 
 | Type check of the server, and of the plugin against Adobe's types (`@adobe/premierepro` 27.0.0) | Pass |
 | Lint and build | Pass |
 | 56 tests ([TESTING.md](TESTING.md)) | Pass |
-| Release ZIP, installed to a new folder with the Windows installer; the server starts and lists 41 tools | Pass, before the fixes above |
+| Release ZIP 1.0.0, installed to a new folder with the Windows installer; the server starts and lists 41 tools | Pass |
 | Install site build | Pass |
 
 ## Not tested
