@@ -1,0 +1,109 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { href, REPO, toolCount, VERSION } from "../lib/docs";
+
+const site = (Astro.site?.href ?? "").replace(/\/$/, "") + import.meta.env.BASE_URL.replace(/\/$/, "");
+const win = `irm ${site}/install.ps1 | iex`;
+const mac = `curl -fsSL ${site}/install.sh | bash`;
+const tools = toolCount();
+---
+<Layout title="Premiere Pro MCP">
+  <section class="hero">
+    <h1>Edit in Premiere Pro by describing it.</h1>
+    <p class="lede">
+      An MCP server that lets Claude and other AI assistants work in Adobe Premiere Pro: import media,
+      build and trim sequences, add effects and titles, look at the frames, and export.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Install</a>
+      <a class="btn" href={href("/docs/tools/")}>Browse {tools} tools</a>
+      <a class="btn" href={REPO}>View on GitHub</a>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Install</h2>
+    <div class="install">
+      <div class="card">
+        <h3>Windows</h3>
+        <p>Installs the server to <code>%LOCALAPPDATA%\PremiereProMCP</code>, installs the Premiere Pro plugin with the Creative Cloud app, and registers the server with your AI clients.</p>
+        <ol class="steps">
+          <li>Press <kbd>Win</kbd>+<kbd>R</kbd>, type <strong>powershell</strong> and press <kbd>Enter</kbd> (no admin needed).</li>
+          <li>Click <strong>Copy</strong> below, then paste into PowerShell with a right-click or <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+          <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
+        </ol>
+        <div class="cmd"><code>{win}</code><button type="button" data-copy={win}>Copy</button></div>
+      </div>
+      <div class="card">
+        <h3>macOS</h3>
+        <p>Installs the server to <code>~/Library/Application Support/PremiereProMCP</code>, installs the Premiere Pro plugin with the Creative Cloud app, and registers the server with your AI clients.</p>
+        <ol class="steps">
+          <li>Press <kbd>Cmd</kbd>+<kbd>Space</kbd>, type <strong>Terminal</strong> and press <kbd>Enter</kbd>.</li>
+          <li>Click <strong>Copy</strong> below, then paste into Terminal with <kbd>Cmd</kbd>+<kbd>V</kbd>.</li>
+          <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
+        </ol>
+        <div class="cmd"><code>{mac}</code><button type="button" data-copy={mac}>Copy</button></div>
+      </div>
+    </div>
+    <p class="note">
+      Configures every MCP client it finds: Claude Desktop, Claude Code, Cursor, Windsurf, VS Code (Copilot), Cline, Roo Code,
+      Gemini CLI and Codex. Existing configs are merged, with a backup. Scripts: <a href={href("/install.ps1")}>install.ps1</a>,
+      <a href={href("/install.sh")}>install.sh</a>. <a href={href("/docs/clients/#clients-the-installers-configure")}>Details</a>.
+    </p>
+
+    <div class="card stack">
+      <h3>After install</h3>
+      <ol class="steps">
+        <li>Restart <strong>Premiere Pro</strong> (26.3 or later). <strong>Window &gt; UXP Plugins &gt; Premiere Pro MCP</strong> should say "Ready".</li>
+        <li>Fully quit and reopen your AI client.</li>
+        <li>Ask: <em>"Check the Premiere Pro status, then describe the open sequence."</em></li>
+      </ol>
+    </div>
+
+    <div class="card stack">
+      <h3>Manual install</h3>
+      <p>Needs Git, Node.js 20.12+ and pnpm (via Corepack).</p>
+      <ol class="steps">
+        <li>Clone the repo: <code>git clone {REPO}.git</code>, then <code>cd Premiere-Pro-MCP</code>.</li>
+        <li>Run <code>scripts\install.ps1</code> on Windows or <code>./scripts/install.sh</code> on macOS. It builds the server, installs the plugin and prints the config for your AI client.</li>
+        <li>Follow the <strong>After install</strong> steps above.</li>
+      </ol>
+      <p class="note">Full guide: <a href={href("/docs/installation/")}>installation</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-h">
+    <h2 id="what-h">What it does</h2>
+    <div class="features">
+      <div class="card"><div class="stat">{tools}</div><p>MCP tools: projects, bins, sequences, markers, clips, titles, effects, keyframes, transitions, frames and export.</p></div>
+      <div class="card"><div class="stat">Safe</div><p>Edits are normal Premiere Pro edits that you can undo. Nothing is saved until you ask, and deleting items or sequences needs your confirmation.</p></div>
+      <div class="card"><div class="stat">Seen</div><p>The assistant can look at frames of the sequence, so it can check its own work.</p></div>
+      <div class="card"><div class="stat">Local</div><p>The server and plugin run on your computer. Your AI client gets only the project details, transcripts and frames it asks for.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol class="flow">
+      <li>You ask your assistant for something.</li>
+      <li>The server checks the request and passes it to the plugin.</li>
+      <li>The plugin does it in Premiere Pro and reports back.</li>
+      <li>The assistant looks at the frames and adjusts.</li>
+    </ol>
+    <p class="note">Details: <a href={href("/docs/architecture/")}>architecture</a>, <a href={href("/docs/limitations/")}>limitations</a>. Current release: <a href={`${REPO}/releases/latest`}>v{VERSION}</a>.</p>
+  </section>
+
+  <script>
+    for (const btn of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+          btn.textContent = "Copied";
+        } catch {
+          btn.textContent = "Select it";
+        }
+        setTimeout(() => (btn.textContent = "Copy"), 1600);
+      });
+    }
+  </script>
+</Layout>

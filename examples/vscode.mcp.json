@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "premiere-pro": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\Premiere-Pro-MCP\\dist\\index.js"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "manifestVersion": 5,
+  "id": "com.axcelblade.premiere-pro-mcp",
+  "name": "Premiere Pro MCP",
+  "version": "1.0.0",
+  "main": "index.html",
+  "host": { "app": "premierepro", "minVersion": "26.3.0" },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "bridge",
+      "label": { "default": "Premiere Pro MCP" },
+      "minimumSize": { "width": 200, "height": 100 },
+      "maximumSize": { "width": 2000, "height": 2000 },
+      "preferredDockedSize": { "width": 260, "height": 160 },
+      "preferredFloatingSize": { "width": 260, "height": 160 },
+      "icons": [{ "width": 23, "height": 23, "path": "icons/icon.svg", "scale": [1, 2], "theme": ["all"] }]
+    }
+  ],
+  "icons": [
+    { "width": 48, "height": 48, "path": "icons/icon.svg", "scale": [1, 2], "theme": ["all"], "species": ["pluginList"] }
+  ],
+  "requiredPermissions": { "localFileSystem": "fullAccess" }
+}
