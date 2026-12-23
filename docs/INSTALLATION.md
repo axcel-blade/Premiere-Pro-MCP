@@ -30,6 +30,8 @@ The installer downloads the latest release, checks its SHA-256, and installs it 
 `~/Library/Application Support/PremiereProMCP`. It then installs the plugin and adds the server to the
 [MCP clients it finds](CLIENTS.md).
 
+On Windows, the installer also installs Node.js, pnpm and Python if they are missing, with winget and npm. On macOS, it installs Node.js with Homebrew, and pnpm.
+
 ## From source
 
 ```powershell
@@ -60,7 +62,7 @@ is no `%APPDATA%\Adobe\UXP\PluginsInfo\v1\premierepro.json`). Adobe does not doc
 Run this in the project folder, again after each update, and restart Premiere Pro:
 
 ```powershell
-robocopy premiere-scripts\plugin "$env:APPDATA\Adobe\UXP\Plugins\External\com.axcelblade.premiere-pro-mcp_1.0.0" /MIR /XF *.ts
+robocopy premiere-scripts\plugin "$env:APPDATA\Adobe\UXP\Plugins\External\com.axcelblade.premiere-pro-mcp_1.1.0" /MIR /XF *.ts
 ```
 
 The folder name is the plugin's id and version from `premiere-scripts/plugin/manifest.json`. Delete the folder to remove the plugin.
