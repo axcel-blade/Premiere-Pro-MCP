@@ -74,5 +74,24 @@ If not, run `scripts\diagnostics.ps1` (macOS: `./scripts/diagnostics.sh`) and se
 
 ## Uninstall
 
-Remove the plugin in the Creative Cloud app under **Plugins > Manage plugins** (or delete its folder, if you copied it), delete the install folder and `~/.premiere-pro-mcp`, and
-remove the `premiere-pro` entry from your MCP client's config.
+Quit your AI clients first. The installer also removes what it installed.
+
+Windows (PowerShell):
+
+```powershell
+& ([scriptblock]::Create((irm https://axcel-blade.github.io/Premiere-Pro-MCP/install.ps1))) -Uninstall
+```
+
+macOS (Terminal):
+
+```bash
+curl -fsSL https://axcel-blade.github.io/Premiere-Pro-MCP/install.sh | bash -s -- --uninstall
+```
+
+This removes the install folder, its `premiere-pro` entries in your MCP clients. Client entries that start another copy of the server
+stay, and so do your documents, files in the install folder's `output`, Node.js and pnpm. For a custom folder, add
+`-InstallDir` (macOS: `--dir`).
+
+The plugin stays in Premiere Pro. Remove it in the Creative Cloud app under **Plugins > Manage plugins** (or delete its folder, if you copied it).
+
+If you installed from source, remove the `premiere-pro` entry from your clients and what the server put in Premiere Pro, then delete the project folder.
