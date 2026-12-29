@@ -16,6 +16,7 @@ These come from Adobe's UXP API:
 
 These are limits of this project:
 
+- **macOS is not tested in Premiere Pro.** CI runs the server, its simulated tests and the installer there.
 - Timeline tools work on the open sequence only.
 - `add_clips` sets a project item's in and out points for a moment to take part of it, then restores them. Each is its own undo step.
 - `get_frames` returns up to 6 frames, and one call changes up to 200 clips (100 for `add_clips`).

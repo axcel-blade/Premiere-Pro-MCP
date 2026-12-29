@@ -68,4 +68,4 @@ Each was fixed, tested again in Premiere Pro, and has an automated test, except 
 - `create_sequence` with a sequence preset, and Premiere Pro while minimized.
 - Premiere Pro versions other than 27.0.1.
 - Adding the server to client configs, which the CI workflow covers once it runs on GitHub.
-- Anything on macOS except the syntax of its scripts.
+- Premiere Pro on macOS. CI runs the installer and the simulated tests there.
