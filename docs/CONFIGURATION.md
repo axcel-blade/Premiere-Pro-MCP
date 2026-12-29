@@ -20,6 +20,7 @@ To add the server to a client, see [CLIENTS.md](CLIENTS.md).
 | `-InstallDir D:\Tools` | `--dir ~/tools` | `PREMIERE_PRO_MCP_DIR` | Install folder |
 | `-Archive file.zip` | `--archive file.zip` | | Install from a local release ZIP |
 | `-NoClients` | `--no-clients` | `PREMIERE_PRO_MCP_CONFIGURE_CLIENTS=0` | Leave MCP client configs alone |
+| `-Uninstall` | `--uninstall` | `PREMIERE_PRO_MCP_UNINSTALL=1` | Remove Premiere Pro MCP ([details](INSTALLATION.md#uninstall)) |
 | `-NoPlugin` | `--no-plugin` | `PREMIERE_PRO_MCP_INSTALL_PLUGIN=0` | Do not install the Premiere Pro plugin |
 
 The install folder's contents are replaced on every run, except `.env`. Use a folder of its own.
