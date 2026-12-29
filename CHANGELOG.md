@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.2.1 — 2026-12-29
+
 - The website has instructions to uninstall, for Windows and macOS.
 - The list of limitations says that macOS is not tested in Premiere Pro.
 
