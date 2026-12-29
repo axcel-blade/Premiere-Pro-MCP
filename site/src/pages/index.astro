@@ -35,6 +35,12 @@ const tools = toolCount();
           <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
         </ol>
         <div class="cmd"><code>{win}</code><button type="button" data-copy={win}>Copy</button></div>
+        <h4>After install</h4>
+        <ol class="steps">
+          <li>Restart <strong>Premiere Pro</strong> (26.3 or later). <strong>Window &gt; UXP Plugins &gt; Premiere Pro MCP</strong> should say "Ready".</li>
+          <li>Fully quit and reopen your AI client.</li>
+          <li>Ask: <em>"Check the Premiere Pro status, then describe the open sequence."</em></li>
+        </ol>
       </div>
       <div class="card">
         <h3>macOS</h3>
@@ -45,6 +51,12 @@ const tools = toolCount();
           <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
         </ol>
         <div class="cmd"><code>{mac}</code><button type="button" data-copy={mac}>Copy</button></div>
+        <h4>After install</h4>
+        <ol class="steps">
+          <li>Restart <strong>Premiere Pro</strong> (26.3 or later). <strong>Window &gt; UXP Plugins &gt; Premiere Pro MCP</strong> should say "Ready".</li>
+          <li>Fully quit and reopen your AI client.</li>
+          <li>Ask: <em>"Check the Premiere Pro status, then describe the open sequence."</em></li>
+        </ol>
       </div>
     </div>
     <p class="note">
@@ -54,21 +66,12 @@ const tools = toolCount();
     </p>
 
     <div class="card stack">
-      <h3>After install</h3>
-      <ol class="steps">
-        <li>Restart <strong>Premiere Pro</strong> (26.3 or later). <strong>Window &gt; UXP Plugins &gt; Premiere Pro MCP</strong> should say "Ready".</li>
-        <li>Fully quit and reopen your AI client.</li>
-        <li>Ask: <em>"Check the Premiere Pro status, then describe the open sequence."</em></li>
-      </ol>
-    </div>
-
-    <div class="card stack">
       <h3>Manual install</h3>
       <p>Needs Git, Node.js 20.12+ and pnpm (via Corepack).</p>
       <ol class="steps">
         <li>Clone the repo: <code>git clone {REPO}.git</code>, then <code>cd Premiere-Pro-MCP</code>.</li>
         <li>Run <code>scripts\install.ps1</code> on Windows or <code>./scripts/install.sh</code> on macOS. It builds the server, installs the plugin and prints the config for your AI client.</li>
-        <li>Follow the <strong>After install</strong> steps above.</li>
+        <li>Follow the <strong>After install</strong> steps for your system above.</li>
       </ol>
       <p class="note">Full guide: <a href={href("/docs/installation/")}>installation</a>.</p>
     </div>
